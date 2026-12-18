@@ -460,12 +460,8 @@
   .accent-random{background:transparent;border:1px solid var(--bubble-border);color:var(--muted)}
   .accent-random:hover{color:var(--ink);border-color:var(--accent)}
 
-  /* ---------- reveal ---------- */
-  .reveal.in{animation:rise .8s cubic-bezier(.22,.61,.21,1) both}
-  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto}
-    .reveal.in{animation:none}
     *{transition:none !important}
   }
 
@@ -724,14 +720,14 @@
 <main id="pradzia">
   <!-- HERO -->
   <div class="wrap hero">
-    <h1 class="reveal" data-i18n="heroTitle">Retušo<br /><em>kainos.</em></h1>
-    <p class="hero-contact reveal"><a class="hero-upload" href="https://upload.vmilis.lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="navUpload">Įkelti nuotraukas</span></a><a href="mailto:vilhelmas@vmilis.lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>vilhelmas@vmilis.lt</a></p>
-    <p class="lead reveal" data-i18n="heroLead">Visos kainos nurodytos <strong>už vieną nuotrauką</strong>. Kiekvienos paslaugos apimtis ir galutinė kaina priklauso nuo nuotraukos sudėtingumo, reikalingų korekcijų kiekio ir pageidaujamo rezultato.</p>
+    <h1 data-i18n="heroTitle">Retušo<br /><em>kainos.</em></h1>
+    <p class="hero-contact"><a class="hero-upload" href="https://upload.vmilis.lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="navUpload">Įkelti nuotraukas</span></a><a href="mailto:vilhelmas@vmilis.lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>vilhelmas@vmilis.lt</a></p>
+    <p class="lead" data-i18n="heroLead">Visos kainos nurodytos <strong>už vieną nuotrauką</strong>. Kiekvienos paslaugos apimtis ir galutinė kaina priklauso nuo nuotraukos sudėtingumo, reikalingų korekcijų kiekio ir pageidaujamo rezultato.</p>
   </div>
 
   <!-- OVERVIEW -->
   <div class="wrap" id="paslaugos">
-    <nav class="index reveal" aria-label="Paslaugų apžvalga" data-i18n-aria="overviewNav">
+    <nav class="index" aria-label="Paslaugų apžvalga" data-i18n-aria="overviewNav">
       <a href="#standartinis">
         <span class="no">01</span>
         <span class="name" data-i18n="ov1">Standartinis retušas<small>Portretams, šventėms ir kasdienėms nuotraukoms</small></span>
@@ -878,7 +874,7 @@
 
   <!-- CALCULATOR -->
   <section class="wrap" id="skaiciuokle">
-    <div class="section-head reveal">
+    <div class="section-head">
       <h2 data-i18n="calcHeading">Orientacinė <em>skaičiuoklė</em></h2>
       <p data-i18n="calcIntro">Pasirinkite paslaugą ir nuotraukų kiekį — pamatysite apytikslę užsakymo sumą. Galutinė kaina visada suderinama peržiūrėjus nuotraukas.</p>
     </div>
@@ -915,17 +911,17 @@
         <div class="r-break" id="calc-break"></div>
       </div>
     </div>
-    <p class="calc-note reveal" data-i18n="calcNote">Skaičiuoklė neįskaičiuoja nuolaidų už didesnį kiekį — jos derinamos individualiai. Paslaugoms su kaina „nuo“ rodoma pradinė suma; tiksli kaina priklauso nuo nuotraukos sudėtingumo.</p>
-    <p class="calc-contact reveal" data-i18n="calcContact">Norite užsakyti ar pasiklausti dėl tikslios kainos? Rašykite: <a href="mailto:vilhelmas@vmilis.lt">vilhelmas@vmilis.lt</a></p>
+    <p class="calc-note" data-i18n="calcNote">Skaičiuoklė neįskaičiuoja nuolaidų už didesnį kiekį — jos derinamos individualiai. Paslaugoms su kaina „nuo“ rodoma pradinė suma; tiksli kaina priklauso nuo nuotraukos sudėtingumo.</p>
+    <p class="calc-contact" data-i18n="calcContact">Norite užsakyti ar pasiklausti dėl tikslios kainos? Rašykite: <a href="mailto:vilhelmas@vmilis.lt">vilhelmas@vmilis.lt</a></p>
   </section>
 
   <!-- CONDITIONS -->
   <section class="wrap" id="salygos">
-    <div class="section-head reveal">
+    <div class="section-head">
       <h2 data-i18n="condHeading">Papildomos paslaugos<br />ir <em>sąlygos</em></h2>
     </div>
 
-    <div class="discount reveal">
+    <div class="discount">
       <div>
         <h3 data-i18n="discountHeading">Nuolaidos už didesnį kiekį</h3>
         <p data-i18n="discountText">Užsakant didesnį nuotraukų kiekį, gali būti taikomos nuolaidos. Jų dydis priklauso nuo nuotraukų skaičiaus, paslaugų pobūdžio ir bendros užsakymo apimties. Sąlygos suderinamos individualiai.</p>
@@ -934,17 +930,17 @@
     </div>
 
     <div class="cond-grid">
-      <div class="cond reveal">
+      <div class="cond">
         <p class="c-value">30&nbsp;€</p>
         <h3 data-i18n="condMinHeading">Minimali užsakymo suma</h3>
         <p data-i18n="condMinText">Mažiausia užsakymo suma — 30&nbsp;€, nepriklausomai nuo nuotraukų kiekio.</p>
       </div>
-      <div class="cond reveal">
+      <div class="cond">
         <p class="c-value">+50&nbsp;%</p>
         <h3 data-i18n="condPsdHeading">PSD failas su sluoksniais</h3>
         <p data-i18n="condPsdText">Greta galutinės nuotraukos pateikiamas redaguojamas Photoshop failas, kuriame retušo etapai išsaugoti atskiruose sluoksniuose — juos galima koreguoti arba išjungti.</p>
       </div>
-      <div class="cond reveal">
+      <div class="cond">
         <p class="c-value">+50&nbsp;%</p>
         <h3 data-i18n="condRushHeading">Skubus darbas</h3>
         <p data-i18n="condRushText">Taikoma, kai užsakymą reikia atlikti greičiau nei įprastu terminu. Skubaus darbo galimybė ir terminas suderinami iš anksto.</p>
@@ -954,16 +950,16 @@
 
   <!-- TERMS -->
   <section class="wrap" id="terminai">
-    <div class="section-head reveal">
+    <div class="section-head">
       <h2 data-i18n="termsHeading">Darbo atlikimo <em>terminai</em></h2>
     </div>
-    <div class="terms reveal">
+    <div class="terms">
       <div><span class="t-service" data-i18n="s1Name">Standartinis retušas</span><span class="t-days" data-i18n="days23">2–3 <small>darbo dienos</small></span></div>
       <div><span class="t-service" data-i18n="s2Name">Išsamus retušas</span><span class="t-days" data-i18n="days35">3–5 <small>darbo dienos</small></span></div>
       <div><span class="t-service" data-i18n="s3Name">Produktų retušas</span><span class="t-days" data-i18n="days24">2–4 <small>darbo dienos</small></span></div>
       <div><span class="t-service" data-i18n="s4Name">Sudėtingas montažas</span><span class="t-days" data-i18n="daysIndividual">Individualiai</span></div>
     </div>
-    <p class="terms-note reveal" data-i18n="termsNote">Nurodyti terminai yra orientaciniai. Didesnių užsakymų ar sudėtingesnių darbų atlikimo laikas derinamas individualiai. Terminas pradedamas skaičiuoti gavus visus reikalingus failus ir informaciją.</p>
+    <p class="terms-note" data-i18n="termsNote">Nurodyti terminai yra orientaciniai. Didesnių užsakymų ar sudėtingesnių darbų atlikimo laikas derinamas individualiai. Terminas pradedamas skaičiuoti gavus visus reikalingus failus ir informaciją.</p>
   </section>
 </main>
 
@@ -987,7 +983,7 @@
     </nav>
   </div>
   <div class="wrap">
-    <div class="no-ai reveal">
+    <div class="no-ai">
       <h2 data-i18n="noAiHeading">Be dirbtinio intelekto</h2>
       <p data-i18n="noAiText">Kiekviena nuotrauka retušuojama rankiniu būdu. Retušo darbe nenaudojami dirbtinio intelekto (DI) įrankiai ar generatyvinės funkcijos — kiekviena korekcija atliekama įvertinus pačią nuotrauką, išsaugant jos natūralią tekstūrą ir detales.</p>
     </div>
@@ -1016,18 +1012,6 @@
           copy: "Copy code", copied: "Copied: ", codeSelected: "Code selected" }
   };
 
-  /* reveal on scroll */
-  var revealEls = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add("in"); });
-  }
 
   /* reading progress */
   var bar = document.getElementById("progress");
