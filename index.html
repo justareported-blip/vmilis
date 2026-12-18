@@ -91,7 +91,10 @@
   ::selection{background:var(--accent);color:var(--bg)}
   a{color:inherit}
   em{font-style:normal}
-  button{font-family:inherit;cursor:pointer}
+  /* touch-action:manipulation removes the double-tap-to-zoom delay
+     (and the zoom itself) on buttons, so rapid tapping — e.g. the
+     calculator +/- — never zooms the page. Pinch zoom still works. */
+  button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
   .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
@@ -257,7 +260,7 @@
     padding:34px;background:var(--bg);box-shadow:var(--shadow);
     display:grid;grid-template-columns:1fr 300px;gap:44px;
   }
-  .calc-label{font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
+  .calc-label{display:block;font-size:.8rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 14px}
   .calc-label:not(:first-child){margin-top:32px}
   .seg{display:flex;flex-wrap:wrap;gap:9px}
   .seg button{
@@ -267,16 +270,38 @@
   }
   .seg button:hover{border-color:var(--faint);color:var(--ink)}
   .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-  .qty{display:flex;align-items:center;gap:18px}
+  .qty{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
   .qty button{
-    width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
-    background:transparent;color:var(--ink);font-size:1.25rem;line-height:1;
-    display:grid;place-items:center;transition:all .25s;
+    width:56px;height:56px;flex:none;border-radius:50%;border:1px solid var(--line);
+    background:transparent;color:var(--ink);font-size:1.45rem;line-height:1;
+    display:grid;place-items:center;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+    -webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+    transition:border-color .2s,color .2s,background .2s,transform .12s;
   }
   .qty button:hover{border-color:var(--accent);color:var(--accent)}
+  .qty button:active,.qty button.holding{
+    border-color:var(--accent);color:var(--accent);
+    background:var(--accent-soft);transform:scale(.96);
+  }
   .qty button:disabled{opacity:.3;cursor:default}
-  .qty button:disabled:hover{border-color:var(--line);color:var(--ink)}
-  .qty output{font-family:var(--serif);font-size:1.85rem;font-weight:700;min-width:56px;text-align:center;line-height:1}
+  .qty button:disabled:hover,.qty button:disabled:active{
+    border-color:var(--line);color:var(--ink);background:transparent;transform:none;
+  }
+  /* the number itself is a field: tap it and type the quantity */
+  .qty input{
+    width:80px;height:56px;padding:0 6px;text-align:center;
+    font-family:var(--serif);font-size:1.85rem;font-weight:700;line-height:1;
+    color:var(--ink);background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;
+    touch-action:manipulation;-webkit-appearance:none;appearance:none;
+    transition:border-color .2s,background .2s,box-shadow .2s;
+  }
+  .qty input:hover{border-color:var(--faint)}
+  .qty input:focus{
+    outline:none;border-color:var(--accent);background:var(--bg);
+    box-shadow:0 0 0 3px var(--accent-soft);
+  }
   .qty .qty-unit{color:var(--muted);font-weight:600;font-size:.95rem}
   .calc-result{
     background:var(--panel);border-radius:18px;padding:28px;
@@ -455,6 +480,8 @@
     .index .price{font-size:1.25rem}
     .index .price small{display:none}
     .section-head{padding-top:64px}
+    .qty{gap:12px}
+    .qty input{width:76px}
     /* smaller header here (10px offset + 54px tall): land first
        content at 96px, keeping 32px clear below the bubble;
        #pradzia offsets by that full 64px header height, landing
@@ -483,6 +510,11 @@
       display:flex;align-items:center;min-height:40px;
     }
     nav.bottom a.active{background:var(--bubble-active);color:var(--ink)}
+  }
+  /* below this the unit word no longer fits beside the stepper;
+     the "Number of photos" label above it already says it */
+  @media (max-width:400px){
+    .qty .qty-unit{display:none}
   }
   @media (max-width:380px){
     nav.bottom a{padding:10px 10px;font-size:.8rem}
@@ -843,10 +875,10 @@
           <button type="button" data-low="20" data-high="20" data-name-lt="Sudėtingas montažas" data-name-en="Complex compositing" data-i18n="calcBtnCompositing" aria-pressed="false">Montažas · nuo 20&nbsp;€</button>
         </div>
 
-        <p class="calc-label" data-i18n="calcQtyLabel">Nuotraukų kiekis</p>
+        <label class="calc-label" for="qty-value" data-i18n="calcQtyLabel">Nuotraukų kiekis</label>
         <div class="qty">
           <button type="button" id="qty-minus" aria-label="Mažinti kiekį" data-i18n-aria="qtyMinusAria">−</button>
-          <output id="qty-value" aria-live="polite">10</output>
+          <input type="text" id="qty-value" value="10" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-label="Nuotraukų kiekis" data-i18n-aria="calcQtyLabel" />
           <button type="button" id="qty-plus" aria-label="Didinti kiekį" data-i18n-aria="qtyPlusAria">+</button>
           <span class="qty-unit" id="qty-unit">nuotraukų</span>
         </div>
@@ -1059,7 +1091,8 @@
     if (minApplied) rows += "<div><span>" + dyn.min + "</span><span>30&nbsp;€</span></div>";
     breakEl.innerHTML = rows;
 
-    qtyOut.textContent = state.qty;
+    /* don't overwrite the field while it is being typed in */
+    if (document.activeElement !== qtyOut) qtyOut.value = state.qty;
     qtyUnit.textContent = state.qty === 1 ? dyn.unitOne : dyn.unitMany;
     minus.disabled = state.qty <= 1;
     plus.disabled = state.qty >= 500;
@@ -1075,8 +1108,102 @@
       render();
     });
   });
-  minus.addEventListener("click", function(){ if (state.qty > 1) { state.qty--; render(); } });
-  plus.addEventListener("click", function(){ if (state.qty < 500) { state.qty++; render(); } });
+  /* quantity stepper: tap for one step, press and hold to keep
+     going — the repeats speed up and the step grows, so big
+     changes don't need dozens of taps. The number field between
+     the buttons can also be tapped and typed into directly.
+     Stepping happens on pointerdown (not click) so holding works
+     the same with mouse and touch; keyboard activation still
+     arrives as a click with detail 0. touch-action:manipulation
+     in the CSS stops rapid taps from double-tap-zooming. */
+  function stepQty(delta){
+    var next = Math.max(1, Math.min(500, state.qty + delta));
+    if (next === state.qty) return false;
+    state.qty = next;
+    render();
+    qtyOut.value = state.qty;
+    return true;
+  }
+  function commitQty(){
+    var v = parseInt(qtyOut.value, 10);
+    if (isNaN(v)) v = state.qty;
+    state.qty = Math.max(1, Math.min(500, v));
+    qtyOut.value = state.qty;
+    render();
+  }
+
+  var holdTimer = null, holdBtn = null;
+  function stopHold(){
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    if (holdBtn) { holdBtn.classList.remove("holding"); holdBtn = null; }
+  }
+  function startHold(btn, dir){
+    stopHold();
+    if (document.activeElement === qtyOut) { commitQty(); qtyOut.blur(); }
+    if (!stepQty(dir)) return;
+    holdBtn = btn;
+    btn.classList.add("holding");
+    var started = Date.now();
+    var delay = 130;
+    function repeat(){
+      var elapsed = Date.now() - started;
+      var step = elapsed > 2800 ? 5 : elapsed > 1200 ? 2 : 1;
+      if (!stepQty(dir * step)) { stopHold(); return; }
+      if ((dir > 0 && state.qty >= 500) || (dir < 0 && state.qty <= 1)) { stopHold(); return; }
+      delay = Math.max(step >= 5 ? 55 : 35, delay * 0.82);
+      holdTimer = setTimeout(repeat, delay);
+    }
+    holdTimer = setTimeout(repeat, 380);
+  }
+  [[minus, -1], [plus, 1]].forEach(function(pair){
+    var btn = pair[0], dir = pair[1];
+    btn.addEventListener("pointerdown", function(e){
+      if (e.button !== undefined && e.button !== 0) return;
+      if (e.isPrimary === false) return;
+      e.preventDefault();
+      startHold(btn, dir);
+    });
+    btn.addEventListener("pointerleave", function(){
+      if (holdBtn === btn) stopHold();
+    });
+    btn.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+    btn.addEventListener("click", function(e){
+      if (e.detail === 0 || !window.PointerEvent) stepQty(dir);
+    });
+  });
+  window.addEventListener("pointerup", stopHold);
+  window.addEventListener("pointercancel", stopHold);
+  window.addEventListener("blur", stopHold);
+
+  var qtyBeforeEdit = state.qty;
+  qtyOut.addEventListener("focus", function(){
+    qtyBeforeEdit = state.qty;
+    setTimeout(function(){ try { qtyOut.select(); } catch (e) {} }, 0);
+  });
+  qtyOut.addEventListener("input", function(){
+    var digits = qtyOut.value.replace(/[^0-9]/g, "").slice(0, 3);
+    if (digits !== qtyOut.value) qtyOut.value = digits;
+    if (digits === "") return;
+    var v = parseInt(digits, 10);
+    if (v > 500) { v = 500; qtyOut.value = "500"; }
+    if (v >= 1) { state.qty = v; render(); }
+  });
+  qtyOut.addEventListener("blur", commitQty);
+  qtyOut.addEventListener("keydown", function(e){
+    if (e.key === "Enter") {
+      e.preventDefault();
+      commitQty();
+      qtyOut.blur();
+    } else if (e.key === "Escape") {
+      state.qty = qtyBeforeEdit;
+      qtyOut.value = state.qty;
+      render();
+      qtyOut.blur();
+    } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+      e.preventDefault();
+      stepQty((e.key === "ArrowUp" ? 1 : -1) * (e.shiftKey ? 10 : 1));
+    }
+  });
   psdBtn.addEventListener("click", function(){
     state.psd = !state.psd;
     psdBtn.setAttribute("aria-pressed", String(state.psd));
