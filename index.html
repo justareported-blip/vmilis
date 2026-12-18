@@ -152,6 +152,8 @@
   }
   nav.top a:hover{color:var(--ink);background:var(--bubble-active)}
   nav.top a.active{color:var(--ink);background:var(--bubble-active)}
+  nav.top a.upload-link{background:var(--accent);color:var(--bg);margin-left:4px}
+  nav.top a.upload-link:hover{background:var(--accent);color:var(--bg);box-shadow:0 4px 14px var(--glow)}
   #progress{position:absolute;left:26px;right:26px;bottom:0;height:2px;background:var(--accent);z-index:2;border-radius:999px;transform:scaleX(0);transform-origin:left center}
   .header-right{display:flex;align-items:center;gap:14px}
   .controls{display:flex;align-items:center;gap:8px}
@@ -178,7 +180,10 @@
     font-family:var(--serif);font-weight:700;letter-spacing:-.03em;
     font-size:clamp(3.2rem,8.5vw,5.8rem);line-height:1.04;margin:0 0 20px;
   }
-  .hero-contact{margin:0 0 28px}
+  .hero-contact{margin:0 0 28px;display:flex;flex-wrap:wrap;gap:12px}
+  .hero-contact a.hero-upload{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+  .hero-contact a.hero-upload:hover{background:var(--accent);border-color:var(--accent);color:var(--bg);box-shadow:0 4px 14px var(--glow)}
+  .hero-contact a.hero-upload svg{color:var(--bg)}
   .hero-contact a{
     display:inline-flex;align-items:center;gap:10px;
     background:var(--panel);border:1px solid var(--line);border-radius:999px;
@@ -465,11 +470,16 @@
   }
 
   /* ---------- responsive ---------- */
+  @media (max-width:1100px){
+    nav.top a{padding:8px 10px;font-size:.88rem}
+  }
   @media (max-width:860px){
     header{padding:14px 12px 0}
     .header-in{gap:12px;padding:0 10px 0 18px}
     nav.top{position:relative;left:auto;top:auto;transform:none}
     nav.top a{padding:8px 9px;font-size:.88rem}
+    /* header upload button is desktop-only; hero button covers smaller screens */
+    nav.top a.upload-link{display:none}
     .header-right{gap:10px;position:relative;z-index:1}
     .controls{gap:6px}
     .service{grid-template-columns:1fr;gap:26px;padding:56px 0;scroll-margin-top:54px}
@@ -658,6 +668,7 @@
         <a href="#skaiciuokle" data-spy="skaiciuokle" data-i18n="navCalc">Skaičiuoklė</a>
         <a href="#salygos" data-spy="salygos" data-i18n="navTerms">Sąlygos</a>
         <a href="#kontaktai" data-spy="kontaktai" data-i18n="navContact">Kontaktai</a>
+        <a href="https://upload.vmilis.lt" class="upload-link" data-i18n="navUpload">Įkelti nuotraukas</a>
       </nav>
       <div class="controls">
         <div class="lang" role="group" aria-label="Kalba / Language">
@@ -714,7 +725,7 @@
   <!-- HERO -->
   <div class="wrap hero">
     <h1 class="reveal" data-i18n="heroTitle">Retušo<br /><em>kainos.</em></h1>
-    <p class="hero-contact reveal"><a href="mailto:vilhelmas@vmilis.lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>vilhelmas@vmilis.lt</a></p>
+    <p class="hero-contact reveal"><a class="hero-upload" href="https://upload.vmilis.lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><span data-i18n="navUpload">Įkelti nuotraukas</span></a><a href="mailto:vilhelmas@vmilis.lt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>vilhelmas@vmilis.lt</a></p>
     <p class="lead reveal" data-i18n="heroLead">Visos kainos nurodytos <strong>už vieną nuotrauką</strong>. Kiekvienos paslaugos apimtis ir galutinė kaina priklauso nuo nuotraukos sudėtingumo, reikalingų korekcijų kiekio ir pageidaujamo rezultato.</p>
   </div>
 
@@ -1421,6 +1432,7 @@
     navCalc: "Calculator",
     navTerms: "Terms",
     navContact: "Contact",
+    navUpload: "Upload photos",
     backTop: "Back to top ↑",
     themeAria: "Toggle light / dark mode",
     accentColor: "Accent colour",
