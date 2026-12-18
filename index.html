@@ -1024,7 +1024,7 @@
   var bar = document.getElementById("progress");
   function onScroll(){
     var max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = "scaleX(" + (max > 0 ? window.scrollY / max : 0) + ")";
+    bar.style.transform = "scaleX(" + (max > 0 ? Math.max(0, Math.min(1, window.scrollY / max)) : 0) + ")";
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
