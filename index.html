@@ -125,7 +125,11 @@
   }
   .wordmark{position:relative;z-index:1;font-weight:700;letter-spacing:-.02em;font-size:1.06rem;text-decoration:none;white-space:nowrap}
   .wordmark span{color:var(--accent)}
-  nav.top{display:flex;gap:6px;position:relative;z-index:1}
+  /* Menu centred in the header bubble on desktop: positioned against
+     .header-in (the nearest positioned ancestor), so the wordmark
+     stays left and the toggles right regardless of their widths.
+     Below 860px it returns to normal flow next to the toggles. */
+  nav.top{display:flex;gap:6px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
   nav.top a{
     text-decoration:none;font-size:.92rem;font-weight:700;color:var(--muted);
     padding:9px 14px;border-radius:999px;transition:color .25s,background .25s,box-shadow .25s;white-space:nowrap;
@@ -133,7 +137,7 @@
   nav.top a:hover{color:var(--ink);background:var(--bubble-active)}
   nav.top a.active{color:var(--ink);background:var(--bubble-active)}
   #progress{position:absolute;left:26px;right:26px;bottom:0;height:2px;background:var(--accent);z-index:2;border-radius:999px;transform:scaleX(0);transform-origin:left center}
-  .header-right{display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+  .header-right{display:flex;align-items:center;gap:14px}
   .controls{display:flex;align-items:center;gap:8px}
   .lang{display:flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--bubble-chip);border:1px solid var(--bubble-border)}
   .lang button{border:0;background:transparent;color:var(--muted);font-size:.8rem;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px;min-height:28px;transition:color .25s,background .25s}
@@ -384,9 +388,10 @@
   /* ---------- accent color picker (in the header) ---------- */
   .accent-tool{position:relative}
   .accent-fab{
-    display:inline-flex;align-items:center;gap:8px;height:36px;
-    background:var(--bubble-chip);border:1px solid var(--bubble-border);border-radius:999px;
-    color:var(--ink);padding:0 14px 0 10px;font-size:.85rem;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;
+    width:36px;height:36px;padding:0;
+    background:var(--bubble-chip);border:1px solid var(--bubble-border);border-radius:50%;
+    color:var(--ink);
     transition:transform .25s,border-color .25s,background .25s;
   }
   .accent-fab:hover{transform:translateY(-1px);border-color:var(--accent)}
@@ -454,11 +459,10 @@
   @media (max-width:860px){
     header{padding:14px 12px 0}
     .header-in{gap:12px;padding:0 10px 0 18px}
+    nav.top{position:relative;left:auto;top:auto;transform:none}
     nav.top a{padding:8px 9px;font-size:.88rem}
-    .header-right{gap:10px}
+    .header-right{gap:10px;position:relative;z-index:1}
     .controls{gap:6px}
-    .accent-fab{width:36px;padding:0;justify-content:center}
-    .accent-fab-text{display:none}
     .service{grid-template-columns:1fr;gap:26px;padding:56px 0;scroll-margin-top:54px}
     .service-head{position:static}
     .service-head h2{font-size:2rem}
@@ -658,7 +662,7 @@
         <!-- Accent color picker: lives in the header, random color on every load -->
         <div class="accent-tool" id="accent-tool">
           <button type="button" class="accent-fab" id="accent-fab" aria-expanded="false" aria-controls="accent-panel" aria-haspopup="dialog" title="Akcento spalva" aria-label="Akcento spalva" data-i18n-title="accentColor" data-i18n-aria="accentColor">
-            <span class="accent-dot" aria-hidden="true"></span><span class="accent-fab-text" data-i18n="accentFabText">Spalva</span>
+            <span class="accent-dot" aria-hidden="true"></span>
           </button>
           <div class="accent-panel" id="accent-panel" role="dialog" aria-label="Akcento spalvos pasirinkimas" data-i18n-aria="accentPanelLabel" hidden>
             <div class="accent-panel-head">
@@ -1416,7 +1420,6 @@
     backTop: "Back to top ↑",
     themeAria: "Toggle light / dark mode",
     accentColor: "Accent colour",
-    accentFabText: "Colour",
     accentPanelLabel: "Accent colour picker",
     accentHeading: "Accent colour",
     accentSub: "Each time the page is reloaded, the accent colour is chosen at random. You can also pick your own — the whole page updates instantly.",
